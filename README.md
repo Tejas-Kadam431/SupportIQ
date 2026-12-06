@@ -12,6 +12,23 @@ Built with **React, TypeScript, Node.js/Express, PostgreSQL/pgvector, Prisma, Re
 
 > **Deployment verified December 6, 2026:** The hosted API and client run the assignment implementation from 90b2048, including customer editing/deletion and CUSTOMER onboarding into the support workspace. Live dependency, permission and record-preservation checks passed. See [release verification](docs/render-demo-recovery.md). The public demo account is intentionally read-only; register a new account for customer workflows. Screenshots use synthetic local data.
 
+### Customer ticket details and ownership controls
+
+![Customer open ticket with edit and delete controls](docs/screenshots/assignment-customer-desktop.png)
+
+### Mobile ticket editing
+
+<img src="docs/screenshots/assignment-customer-mobile.png" alt="Customer editing an open ticket on mobile" width="320" />
+
+### Staff ticket queue, search and filters
+
+![Live staff ticket queue with search, status and priority filters](docs/screenshots/assignment-staff-queue.png)
+
+The customer screenshots use synthetic local browser-test data. The staff queue screenshot shows the live read-only demo in the OWNER role.
+
+<details>
+<summary>Additional AI and knowledge-management screenshots</summary>
+
 ### Ticket workflow and evidence-based AI suggestions
 
 ![SupportIQ ticket and evidence panel](docs/screenshots/stage-j-ticket-evidence.png)
@@ -23,6 +40,8 @@ Built with **React, TypeScript, Node.js/Express, PostgreSQL/pgvector, Prisma, Re
 ### Knowledge Issues and historical verification
 
 ![SupportIQ Knowledge Issues and Reliability Lab](docs/screenshots/stage-j-reliability-lab.png)
+
+</details>
 
 [More screenshots and a guided demo](docs/demo.md). [Older UI screenshots](docs/screenshots/) are retained for project history.
 
@@ -110,4 +129,4 @@ For the support-ticket assignment, follow the existing local setup and guarded d
 
 Seeded administrator for disposable reviewer environments: `priya.admin@supportiq.app` / `password123`. The public `demo.owner@supportiq.app` account stays read-only. Register a new account to demonstrate customer creation, editing and deletion. CUSTOMER dashboard entry opens the personal ticket list; staff retain organization analytics. Customers can edit title, description and priority or confirm deletion only on their own OPEN tickets. Requests carry the last observed update timestamp; a concurrent change requires refresh. Deleted tickets disappear from active lists/details and realtime access. Deletion retains audit, messages and historical AI records rather than erasing evidence; there is no restore UI. Staff status and assignment workflows remain unchanged.
 
-Assignment screenshots: [customer ticket workflow](docs/screenshots/assignment-customer-desktop.png), [mobile editing](docs/screenshots/assignment-customer-mobile.png), [staff dashboard](docs/screenshots/dashboard.png). The customer screenshots were captured from the new real-browser acceptance test with synthetic local data. The hosted demo has the additive migration and CUSTOMER onboarding setting applied. New installations still need migration deploy and the documented workspace setup. Free hosting can sleep/pause; optional AI/storage dependencies are documented in the deployment guide.
+Assignment screenshots: [customer ticket workflow](docs/screenshots/assignment-customer-desktop.png), [mobile editing](docs/screenshots/assignment-customer-mobile.png), [staff ticket queue](docs/screenshots/assignment-staff-queue.png). The customer screenshots were captured from the new real-browser acceptance test with synthetic local data; the staff queue screenshot was captured from the live read-only OWNER demo. The hosted demo has the additive migration and CUSTOMER onboarding setting applied. New installations still need migration deploy and the documented workspace setup. Free hosting can sleep/pause; optional AI/storage dependencies are documented in the deployment guide.
