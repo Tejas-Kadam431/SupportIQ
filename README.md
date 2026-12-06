@@ -10,7 +10,7 @@ Built with **React, TypeScript, Node.js/Express, PostgreSQL/pgvector, Prisma, Re
 - **Demo credentials in seeded/read-only environments:** `demo.owner@supportiq.app` / `password123`
 - **[Five-minute product walkthrough](docs/demo.md)** · [Local development](docs/local-development.md)
 
-> **Deployment verified December 6, 2026:** The hosted API and client run the assignment implementation from 90b2048, including customer editing/deletion and CUSTOMER onboarding into the support workspace. Live dependency, permission and record-preservation checks passed. See [release verification](docs/render-demo-recovery.md). The public demo account is intentionally read-only; register a new account for customer workflows. Screenshots use synthetic local data.
+> **Deployment verified December 6, 2026:** The hosted API and client run the ticket-management implementation from 90b2048, including customer editing/deletion and CUSTOMER onboarding into the support workspace. Live dependency, permission and record-preservation checks passed. See [release verification](docs/render-demo-recovery.md). The public demo account is intentionally read-only; register a new account for customer workflows. Screenshots use synthetic local data.
 
 ### Customer ticket details and ownership controls
 
@@ -121,12 +121,14 @@ Follow the [five-minute demo](docs/demo.md). The read-only demo identity is inte
 
 Multiple API instances require a shared Socket.IO adapter. Uploads have validation and resource bounds but no malware scanner. Synthetic fixtures and human feedback cannot establish universal AI accuracy.
 
-## Assignment workflow and AI assistance
+## Customer onboarding and demo access
 
-Significant AI assistance was used to implement, debug, test and document this project. The repository includes the resulting source and validation evidence; the author should be prepared to explain the implementation and make changes during review.
-
-For the support-ticket assignment, follow the existing local setup and guarded disposable seed, apply migrations with `pnpm --dir apps/api exec prisma migrate deploy`, and set `SUPPORTIQ_REGISTRATION_ORG_SLUG=acmecloud-support` in the API environment before starting it. Newly registered users automatically join that existing workspace as CUSTOMER; no client-supplied role is accepted. A missing configured workspace refuses registration without leaving a partially enrolled user. Leave the variable unset to preserve the original SaaS signup behavior. Existing users and memberships are not changed.
+To configure a shared support workspace, follow the local setup and guarded disposable seed, apply migrations with `pnpm --dir apps/api exec prisma migrate deploy`, and set `SUPPORTIQ_REGISTRATION_ORG_SLUG=acmecloud-support` in the API environment before starting it. Newly registered users automatically join that existing workspace as CUSTOMER; no client-supplied role is accepted. A missing configured workspace refuses registration without leaving a partially enrolled user. Leave the variable unset to preserve the original SaaS signup behavior. Existing users and memberships are not changed.
 
 Seeded administrator for disposable reviewer environments: `priya.admin@supportiq.app` / `password123`. The public `demo.owner@supportiq.app` account stays read-only. Register a new account to demonstrate customer creation, editing and deletion. CUSTOMER dashboard entry opens the personal ticket list; staff retain organization analytics. Customers can edit title, description and priority or confirm deletion only on their own OPEN tickets. Requests carry the last observed update timestamp; a concurrent change requires refresh. Deleted tickets disappear from active lists/details and realtime access. Deletion retains audit, messages and historical AI records rather than erasing evidence; there is no restore UI. Staff status and assignment workflows remain unchanged.
 
-Assignment screenshots: [customer ticket workflow](docs/screenshots/assignment-customer-desktop.png), [mobile editing](docs/screenshots/assignment-customer-mobile.png), [staff ticket queue](docs/screenshots/assignment-staff-queue.png). The customer screenshots were captured from the new real-browser acceptance test with synthetic local data; the staff queue screenshot was captured from the live read-only OWNER demo. The hosted demo has the additive migration and CUSTOMER onboarding setting applied. New installations still need migration deploy and the documented workspace setup. Free hosting can sleep/pause; optional AI/storage dependencies are documented in the deployment guide.
+Workflow screenshots: [customer ticket workflow](docs/screenshots/assignment-customer-desktop.png), [mobile editing](docs/screenshots/assignment-customer-mobile.png), [staff ticket queue](docs/screenshots/assignment-staff-queue.png). The customer screenshots were captured from the new real-browser acceptance test with synthetic local data; the staff queue screenshot was captured from the live read-only OWNER demo. The hosted demo has the additive migration and CUSTOMER onboarding setting applied. New installations still need migration deploy and the documented workspace setup. Free hosting can sleep/pause; optional AI/storage dependencies are documented in the deployment guide.
+
+## Development disclosure
+
+Significant AI assistance was used for implementation, debugging, testing, and documentation. Validation results and known limitations are recorded in the linked engineering documentation.
