@@ -129,6 +129,6 @@ Seeded administrator for disposable reviewer environments: `priya.admin@supporti
 
 Workflow screenshots: [customer ticket workflow](docs/screenshots/assignment-customer-desktop.png), [mobile editing](docs/screenshots/assignment-customer-mobile.png), [staff ticket queue](docs/screenshots/assignment-staff-queue.png). The customer screenshots were captured from the new real-browser acceptance test with synthetic local data; the staff queue screenshot was captured from the live read-only OWNER demo. The hosted demo has the additive migration and CUSTOMER onboarding setting applied. New installations still need migration deploy and the documented workspace setup. Free hosting can sleep/pause; optional AI/storage dependencies are documented in the deployment guide.
 
-## Development disclosure
+## AI assistance
 
-Significant AI assistance was used for implementation, debugging, testing, and documentation. Validation results and known limitations are recorded in the linked engineering documentation.
+AI tools assisted with implementation, debugging, automated testing, deployment configuration, and documentation. They also provided technical guidance on areas such as background job processing and recovery. Validation results and known limitations are documented in the repository.
