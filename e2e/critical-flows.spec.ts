@@ -1,9 +1,9 @@
 import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 const state=()=>JSON.parse(readFileSync('e2e/.state.json','utf8'));
-async function login(page:Page,email='priya.admin@supportiq.app') {
+async function login(page:Page,email='priya.admin@supportiq.app',landing:RegExp=/dashboard/) {
  await page.goto('/login');await page.getByLabel('Email',{exact:true}).fill(email);await page.getByLabel('Password',{exact:true}).fill('password123');
- await page.getByLabel('Password',{exact:true}).press('Enter');await expect(page).toHaveURL(/dashboard/);
+ await page.getByLabel('Password',{exact:true}).press('Enter');await expect(page).toHaveURL(landing);
 }
 test('support workflow: edit evidence-grounded reply and record EDITED',async({page})=>{
  await login(page);await page.goto('/tickets/'+state().ticketId);
@@ -45,7 +45,7 @@ test('knowledge issue and seeded replay expose historical verification',async({p
  await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:'test-results/reliability-lab.png',fullPage:true});
 });
 test('customer cannot reach staff workflows or another customer ticket',async({page})=>{
- await login(page,'aarav.customer@example.com');await page.goto('/quality');await expect(page.getByText('Staff access is required.')).toBeVisible();
+ await login(page,'aarav.customer@example.com',/\/tickets$/);await page.goto('/quality');await expect(page.getByText('Staff access is required.')).toBeVisible();
  await page.goto('/tickets/'+state().foreignTicketId);await expect(page.getByRole('button',{name:'Run AI Copilot',exact:true})).toHaveCount(0);await expect(page.getByText(/Could not load this ticket/).first()).toBeVisible();
  await page.goto('/tickets/'+state().ticketId);await expect(page.getByRole('heading',{name:'Password reset email',exact:true})).toBeVisible();await expect(page.getByRole('heading',{name:'Internal Notes',exact:true})).toHaveCount(0);
  await page.goto('/knowledge-base');await expect(page.getByRole('heading',{name:'Staff access required',exact:true})).toBeVisible();

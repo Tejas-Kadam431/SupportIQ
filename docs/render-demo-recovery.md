@@ -2,6 +2,19 @@
 
 The first section is the current live state. Later recovery sections retain earlier checkpoints and their then-outstanding limitations.
 
+## Assignment release, December 6, 2026
+
+Runtime implementation 90b2048 is live on both the API and client. API deployment dep-dcahs55g1s2s73b65cd0 applied only the additive migration 20261206000000_customer_ticket_management, reported all migrations applied successfully, and started the API and embedded worker normally. Client deployment dep-dcahpertqb8s7382urb0 completed successfully. No seed, reset, destructive schema operation, service replacement, credential change or paid upgrade ran.
+
+The saved API start command now begins with SUPPORTIQ_REGISTRATION_ORG_SLUG=acmecloud-support, followed by the previously deployed Gemini embedding and embedded-worker settings. New users join that existing workspace as CUSTOMER; existing users and memberships remain unchanged. The migration-only build command is unchanged. API automatic deploys remain Off; the client follows main.
+
+Before release, a verified file backup and non-content fingerprints were stored outside Git. After release, all captured values matched for the 21 original tickets, five published document identities/current publication pointers and five original memberships. This is scoped preservation evidence, not a full database backup or a claim that every table was independently compared.
+
+Live verification: two synthetic registrations were CUSTOMER even when a request supplied ADMIN. Customers saw no existing tickets and could not access another creator ticket. Create/edit/delete passed; stale edits, non-owner mutations and non-OPEN mutations were denied. Staff status changes and demo write guards passed. Both synthetic tickets were soft-deleted through their creator accounts; two synthetic verification accounts/memberships remain, without printing or committing credentials. All verification sessions logged out. Final readiness was 200 with database, Redis and storage ready. Original record fingerprints matched again after the workflow.
+
+GitHub CI for 90b2048 passed API units, the full service-backed integration step, client tests, lint and both builds; four critical browser workflows passed. Its fifth workflow used an obsolete assumption that CUSTOMER login lands on /dashboard. The helper now asserts /tickets for that customer, retaining the exact staff dashboard assertion and all access-denial checks. Product runtime code is unchanged by this test correction.
+
+
 ## Worker and semantic-search completion, November 23, 2026
 
 Commit 15f94bd is deployed. The existing free Render API now runs the same ingestion worker/outbox/reconciler in opt-in embedded mode, with concurrency one and embedding batch one. No paid worker/service was added. Current start command:
