@@ -46,6 +46,7 @@ export async function generateAiDraftReply(
   if (shouldWriteActivity) {
     const run = await prisma.$transaction(async tx => {
       await lockOrganization(tx, ticketDetails.organizationId);
+      await tx.ticket.findFirstOrThrow({ where: { id: ticketId, deletedAt: null } });
       const current = await currentMembership(tx, userId, ticketDetails.organizationId);
       assertStaffRole(current.role);
       const saved = await tx.copilotRun.create({ data: {

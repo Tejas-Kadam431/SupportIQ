@@ -10,6 +10,7 @@ const optionalNonEmptyString = z.preprocess(
 
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  SUPPORTIQ_REGISTRATION_ORG_SLUG: optionalNonEmptyString,
   PORT: z.coerce.number().default(5000),
   DATABASE_URL: z.string().min(1),
   REDIS_URL: z.string().min(1),

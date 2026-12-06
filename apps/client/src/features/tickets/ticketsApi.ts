@@ -47,6 +47,7 @@ export type TicketListItem = {
 export type TicketDetails = TicketListItem & {
   organization: OrganizationSummary;
   allowedTransitions: TicketStatus[];
+  canManageOwnTicket?: boolean;
   canAssign: boolean;
   canUseStaffTools?: boolean;
 };
@@ -154,6 +155,14 @@ export const ticketsApi = api.injectEndpoints({
       ]
     }),
 
+    editOwnTicket: builder.mutation<{ message: string }, { ticketId: string; title: string; description: string; priority: TicketPriority; updatedAt: string }>({
+      query: ({ ticketId, ...body }) => ({ url: `/tickets/${ticketId}`, method: "PATCH", body }),
+      invalidatesTags: ["Tickets", "Dashboard"]
+    }),
+    deleteOwnTicket: builder.mutation<{ message: string }, { ticketId: string; updatedAt: string }>({
+      query: ({ ticketId, ...body }) => ({ url: `/tickets/${ticketId}`, method: "DELETE", body }),
+      invalidatesTags: ["Tickets", "Dashboard"]
+    }),
     assignTicket: builder.mutation<
       UpdateTicketResponse,
       { ticketId: string; assigneeId: string | null }
@@ -172,6 +181,7 @@ export const ticketsApi = api.injectEndpoints({
 });
 
 export const {
+  useEditOwnTicketMutation, useDeleteOwnTicketMutation,
   useCreateTicketMutation,
   useListTicketsQuery,
   useGetTicketQuery,

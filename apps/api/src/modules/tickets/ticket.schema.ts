@@ -65,3 +65,17 @@ export type CreateTicketInput = z.infer<typeof createTicketSchema>["body"];
 export type ListTicketsQuery = z.infer<typeof listTicketsSchema>["query"];
 export type UpdateTicketStatusInput = z.infer<typeof updateTicketStatusSchema>["body"];
 export type AssignTicketInput = z.infer<typeof assignTicketSchema>["body"];
+export const editTicketSchema = z.object({
+  params: z.object({ ticketId: z.string().min(1) }),
+  body: z.object({
+    title: z.string().trim().min(3).max(140),
+    description: z.string().trim().min(5).max(20000),
+    priority: ticketPrioritySchema,
+    updatedAt: z.string().datetime()
+  }).strict()
+});
+export const deleteTicketSchema = z.object({
+  params: z.object({ ticketId: z.string().min(1) }),
+  body: z.object({ updatedAt: z.string().datetime() }).strict()
+});
+export type EditTicketInput = z.infer<typeof editTicketSchema>["body"];

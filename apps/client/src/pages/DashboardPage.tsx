@@ -2,7 +2,7 @@ import {
   useMemo,
   useState
 } from "react";
-import { Link } from "react-router-dom";
+import { Navigate, Link } from "react-router-dom";
 
 import { useAppSelector } from "../app/hooks";
 
@@ -85,7 +85,7 @@ export function DashboardPage() {
   } = useListOrganizationsQuery();
 
   const organizations = useMemo(() => orgData?.data.organizations ?? [], [orgData]);
-  const selectedOrgId = organizations.some(item => item.organization.id === chosenOrgId) ? chosenOrgId : organizations[0]?.organization.id ?? "";
+  const selectedOrgId = organizations.some(item => item.organization.id === chosenOrgId) ? chosenOrgId : organizations.find(item => item.role !== "CUSTOMER")?.organization.id ?? organizations[0]?.organization.id ?? "";
 
   const selectedOrg =
     organizations.find(
@@ -103,7 +103,7 @@ export function DashboardPage() {
     useGetOrganizationDashboardQuery(
       selectedOrgId,
       {
-        skip: !selectedOrgId
+        skip: !selectedOrgId || selectedOrg?.role === "CUSTOMER"
       }
     );
 
@@ -163,6 +163,8 @@ export function DashboardPage() {
         tone: "red"
       })
     );
+
+  if (selectedOrg?.role === "CUSTOMER") return <Navigate to="/tickets" replace />;
 
   return (
     <div className="app-page dashboard-page">

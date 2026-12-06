@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { getApiErrorMessage } from "../../utils/getApiErrorMessage";
-import { Link, useParams } from "react-router-dom";
+import { OwnTicketActions } from "./OwnTicketActions";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { useAppSelector } from "../../app/hooks";
 import {
   type TicketPriority,
@@ -16,6 +17,8 @@ import { ActivityTimeline } from "./ActivityTimeline";
 import "./tickets.css";
 
 export function TicketDetailsPage() {
+  const location = useLocation();
+  const [actionSuccess, setActionSuccess] = useState("");
   const [actionError, setActionError] = useState("");
   const { ticketId } = useParams();
   const user = useAppSelector((state) => state.auth.user);
@@ -38,13 +41,14 @@ export function TicketDetailsPage() {
 
   async function handleStatusChange(nextStatus: TicketStatus) {
     if (!ticketId) return;
-    setActionError("");
+    setActionError(""); setActionSuccess("");
 
     try {
       await updateStatus({
         ticketId,
         status: nextStatus
       }).unwrap();
+      setActionSuccess("Ticket updated successfully.");
     } catch (error) {
       setActionError(getApiErrorMessage(error, "Could not update status. Refresh and try again."));
     }
@@ -52,13 +56,14 @@ export function TicketDetailsPage() {
 
   async function handleAssignToMe() {
     if (!ticketId || !user) return;
-    setActionError("");
+    setActionError(""); setActionSuccess("");
 
     try {
       await assignTicket({
         ticketId,
         assigneeId: user.id
       }).unwrap();
+      setActionSuccess("Ticket updated successfully.");
     } catch (error) {
       setActionError(getApiErrorMessage(error, "Could not assign ticket."));
     }
@@ -66,13 +71,14 @@ export function TicketDetailsPage() {
 
   async function handleUnassign() {
     if (!ticketId) return;
-    setActionError("");
+    setActionError(""); setActionSuccess("");
 
     try {
       await assignTicket({
         ticketId,
         assigneeId: null
       }).unwrap();
+      setActionSuccess("Ticket updated successfully.");
     } catch (error) {
       setActionError(getApiErrorMessage(error, "Could not unassign ticket."));
     }
@@ -109,6 +115,9 @@ export function TicketDetailsPage() {
 
   return (
     <main className="app-page ticket-detail-page">
+      {location.state?.message && <p role="status">{location.state.message}</p>}
+      {actionSuccess && <p role="status">{actionSuccess}</p>}
+      <OwnTicketActions key={ticket.id} ticket={ticket} />
       <section className="siq-card ticket-detail-hero">
         <div className="ticket-detail-hero-top">
           <div>

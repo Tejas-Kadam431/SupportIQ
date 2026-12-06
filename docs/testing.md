@@ -19,3 +19,10 @@ Fresh migration and supported-upgrade checks are separate from behavioral tests.
 Use the PostgreSQL public schema as in the provided DATABASE_URL templates. A custom Prisma schema search_path that excludes the schema containing pgvector is not supported by the existing historical migration chain; an isolated-schema probe failed to resolve vector. Do not rewrite an applied migration to conceal this. The baseline-to-current check instead creates a fresh disposable database with public, applies the original five migrations, inserts retained users/organization/ticket/Copilot run/evaluation, then deploys all thirteen and compares every original column. Original values are preserved and the old run remains provenanceVersion=0 / LEGACY.
 
 Reproduce from apps/api with a local supportiq_test DATABASE_URL and SUPPORTIQ_MIGRATION_CHECK=LOCAL_SYNTHETIC: `node ../../tooling/benchmarks/upgrade.mjs`. The database role needs CREATEDB. The script creates and drops only its generated disposable database; its migration source copies live in an OS temporary directory. Do not use important data for validation.
+
+
+## Assignment customer workflow
+
+Customer permissions are covered by ticket.service.test.ts, registration.test.ts and assignment.integration.test.ts. The integration suite uses real PostgreSQL; it is not an infrastructure-free unit test. Apply all migrations to a dedicated local database first.
+
+For the isolated browser workflow, set E2E_DATABASE_URL to a PostgreSQL database on 127.0.0.1 with assignment in its name, then run `pnpm exec playwright test --config playwright.assignment.config.ts`. The runner requires that explicit local URL, creates synthetic owner/workspace/customer records, and starts its own API/client on ports 55501/55502. It does not reset or seed a database and does not need an ingestion worker. Playwright Chromium must be installed, or set E2E_BROWSER_CHANNEL=chrome to use installed Chrome. Screenshots are written to docs/screenshots/assignment-customer-desktop.png and assignment-customer-mobile.png. Repeated runs retain synthetic fixture records in that disposable database.

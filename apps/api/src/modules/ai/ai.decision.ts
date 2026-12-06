@@ -32,6 +32,7 @@ async function decide(userId: string, ticketId: string, runId: string,
   const authorizedTicket = await authorize(userId, ticketId, true);
   return prisma.$transaction(async tx => {
     await lockOrganization(tx, authorizedTicket.organizationId);
+    await tx.ticket.findFirstOrThrow({ where: { id: ticketId, deletedAt: null } });
     const member = await currentMembership(tx, userId, authorizedTicket.organizationId);
     if (!isAssignableRole(member.role)) throw new AppError("Staff access required", 403);
     // Ticket lock also conflicts with public-message FK checks: context cannot

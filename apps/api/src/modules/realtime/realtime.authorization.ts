@@ -12,6 +12,7 @@ export async function canUserAccessTicket(userId: string, ticketId: string) {
     where: { id: ticketId },
     select: {
       customerId: true,
+      deletedAt: true,
       organization: {
         select: {
           members: { where: { userId }, select: { role: true } }
@@ -20,7 +21,7 @@ export async function canUserAccessTicket(userId: string, ticketId: string) {
     }
   });
   const role = ticket?.organization.members[0]?.role;
-  if (!ticket || !role) return false;
+  if (!ticket || ticket.deletedAt || !role) return false;
   if (role === "CUSTOMER") return ticket.customerId === userId;
   return role === "OWNER" || role === "ADMIN" || role === "AGENT";
 }

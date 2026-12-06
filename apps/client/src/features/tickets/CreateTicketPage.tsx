@@ -66,7 +66,7 @@ export function CreateTicketPage() {
         priority
       }).unwrap();
 
-      navigate(`/tickets/${response.data.ticket.id}`);
+      navigate(`/tickets/${response.data.ticket.id}`, { state: { message: "Ticket created successfully." } });
     }
     catch (error) {
       console.warn("SupportIQ operation failed; see the on-screen recovery message.");

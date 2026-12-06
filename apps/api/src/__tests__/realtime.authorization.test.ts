@@ -10,7 +10,7 @@ test.each(["OWNER", "ADMIN", "AGENT"])("%s may access another member's ticket", 
   expect(await canUserAccessTicket("staff", "ticket-a")).toBe(true);
   expect(find).toHaveBeenCalledWith({
     where: { id: "ticket-a" },
-    select: { customerId: true, organization: {
+    select: { deletedAt: true, customerId: true, organization: {
       select: { members: { where: { userId: "staff" }, select: { role: true } } }
     } }
   });
@@ -54,3 +54,8 @@ test.each([undefined, null, {}, 42, "", " ", "ticket:other", "a".repeat(129)])(
     expect(find).not.toHaveBeenCalled();
   }
 );
+
+test("deleted tickets do not grant room access or delivery", async () => {
+  find.mockResolvedValue({ customerId: "customer", deletedAt: new Date(), organization: { members: [{ role: "OWNER" }] } });
+  expect(await canUserAccessTicket("staff", "ticket-a")).toBe(false);
+});

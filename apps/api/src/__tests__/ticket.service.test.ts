@@ -1,7 +1,7 @@
 import { createInternalNote } from "../modules/notes/note.service.js";
 import { prisma } from "../config/prisma.js";
 import { assertOrgMember } from "../modules/organizations/org.service.js";
-import { assignTicket, updateTicketStatus, createTicket } from "../modules/tickets/ticket.service.js";
+import { manageOwnOpenTicket, assignTicket, updateTicketStatus, createTicket } from "../modules/tickets/ticket.service.js";
 import { createTicketMessage } from "../modules/messages/message.service.js";
 import { emitTicketMessageCreated } from "../modules/realtime/realtime.service.js";
 import express from "express";
@@ -44,7 +44,7 @@ beforeEach(() => {
 test.each(["agent-a", null])("assignment to %s never changes status", async (assigneeId) => {
   await assignTicket("agent-a", ticket.id, { assigneeId });
   expect(tx.ticket.updateMany).toHaveBeenCalledWith({
-    where: { id: ticket.id, organizationId: "org-a", assigneeId: null, updatedAt: ticket.updatedAt },
+    where: { id: ticket.id, organizationId: "org-a", assigneeId: null, deletedAt: null, updatedAt: ticket.updatedAt },
     data: { assigneeId }
   });
   expect(tx.activityLog.create).toHaveBeenCalledTimes(1);
@@ -66,7 +66,7 @@ test("customers cannot change lifecycle or assignment", async () => {
 test("status write compares the authorized snapshot and records the transition", async () => {
   await updateTicketStatus("agent-a", ticket.id, { status: "RESOLVED" });
   expect(tx.ticket.updateMany).toHaveBeenCalledWith({
-    where: { id: ticket.id, organizationId: "org-a", status: "OPEN", updatedAt: ticket.updatedAt },
+    where: { id: ticket.id, organizationId: "org-a", status: "OPEN", deletedAt: null, updatedAt: ticket.updatedAt },
     data: { status: "RESOLVED", resolvedAt: expect.any(Date), closedAt: null }
   });
   expect(tx.activityLog.create).toHaveBeenCalledWith(expect.objectContaining({
@@ -175,4 +175,40 @@ test.each([null,{role:"CUSTOMER"}])("revoked staff access %j prevents internal n
   await expect(createInternalNote("agent-a", ticket.id, {body:"Private note"})).rejects.toMatchObject({statusCode:403});
   expect(tx.internalNote.create).not.toHaveBeenCalled();
   expect(tx.activityLog.create).not.toHaveBeenCalled();
+});
+
+const editInput = { title: "Updated title", description: "Updated description", priority: "HIGH" as const, updatedAt: ticket.updatedAt.toISOString() };
+test.each([true, false])("creator can mutate own OPEN ticket; edit=%s", async editing => {
+  (assertOrgMember as jest.Mock).mockResolvedValue({ role: "CUSTOMER" });
+  tx.organizationMember.findUnique.mockResolvedValue({ role: "CUSTOMER" });
+  await manageOwnOpenTicket("customer-a", ticket.id, editInput, editing ? editInput : undefined);
+  expect(tx.ticket.updateMany).toHaveBeenCalledWith({
+    where: { id: ticket.id, customerId: "customer-a", organizationId: "org-a", status: "OPEN", deletedAt: null, updatedAt: ticket.updatedAt },
+    data: editing ? { title: editInput.title, description: editInput.description, priority: "HIGH" } : { deletedAt: expect.any(Date) }
+  });
+  expect(tx.activityLog.create).toHaveBeenCalledWith(expect.objectContaining({data:expect.objectContaining({type:editing ? "TICKET_UPDATED" : "TICKET_DELETED"})}));
+});
+test.each(["IN_PROGRESS", "WAITING", "RESOLVED", "CLOSED"])("cannot modify %s tickets", async status => {
+  tx.ticket.findUniqueOrThrow.mockResolvedValue({ ...ticket, status });
+  await expect(manageOwnOpenTicket("customer-a", ticket.id, editInput)).rejects.toMatchObject({ statusCode: 409 });
+  expect(tx.ticket.updateMany).not.toHaveBeenCalled();
+});
+test("staff cannot delete someone else's ticket", async () => {
+  await expect(manageOwnOpenTicket("agent-a", ticket.id, editInput)).rejects.toMatchObject({ statusCode: 403 });
+  expect(tx.ticket.updateMany).not.toHaveBeenCalled();
+});
+test("stale edit cannot overwrite and produces no activity", async () => {
+  tx.ticket.updateMany.mockResolvedValue({ count: 0 });
+  await expect(manageOwnOpenTicket("customer-a", ticket.id, editInput, editInput)).rejects.toMatchObject({ statusCode: 409 });
+  expect(tx.activityLog.create).not.toHaveBeenCalled();
+});
+test("membership removal before mutation is denied", async () => {
+  tx.organizationMember.findUnique.mockResolvedValue(null);
+  await expect(manageOwnOpenTicket("customer-a", ticket.id, editInput)).rejects.toMatchObject({ statusCode: 403 });
+  expect(tx.ticket.updateMany).not.toHaveBeenCalled();
+});
+test("deleted tickets cannot be mutated or accessed", async () => {
+  (prisma.ticket.findUnique as jest.Mock).mockResolvedValue({ ...ticket, deletedAt: new Date() });
+  await expect(manageOwnOpenTicket("customer-a", ticket.id, editInput)).rejects.toMatchObject({ statusCode: 404 });
+  expect(prisma.$transaction).not.toHaveBeenCalled();
 });

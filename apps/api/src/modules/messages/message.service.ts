@@ -56,7 +56,7 @@ export async function persistTicketMessage(
 ) {
   await lockOrganization(tx, ticket.organizationId);
   const actor = await currentMembership(tx, userId, ticket.organizationId);
-  const current = await tx.ticket.findFirstOrThrow({where:{id:ticket.id,organizationId:ticket.organizationId}});
+  const current = await tx.ticket.findFirstOrThrow({where:{id:ticket.id,organizationId:ticket.organizationId,deletedAt:null}});
   if (actor.role === "CUSTOMER" && current.customerId !== userId) throw new AppError("Ticket access denied",403);
   role = actor.role;
   const ticketId = ticket.id;

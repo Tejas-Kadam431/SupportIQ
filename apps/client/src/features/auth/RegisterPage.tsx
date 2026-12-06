@@ -26,7 +26,7 @@ export function RegisterPage() {
     } catch (error) { setFormError(authErrorMessage(error, 'register')); }
   }
   return <AuthShell>
-    <div className="auth-card-header"><p className="auth-card-kicker">YOUR SUPPORT WORKSPACE</p><h2>Create your account</h2><p>Start with your own workspace. Invite your team when you’re ready.</p></div>
+    <div className="auth-card-header"><p className="auth-card-kicker">YOUR SUPPORT WORKSPACE</p><h2>Create your account</h2><p>Create an account to access your support workspace and manage tickets.</p></div>
     <form className="auth-form" onSubmit={handleSubmit(onSubmit)} aria-label="Registration form" aria-busy={isLoading}>
       <div className="auth-field"><label htmlFor="register-name">Name</label><input id="register-name" autoComplete="name" placeholder="Your full name" {...register('name')} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'name-error' : undefined}/>{errors.name && <p id="name-error" className="auth-error">{errors.name.message}</p>}</div>
       <div className="auth-field"><label htmlFor="register-email">Email</label><input id="register-email" type="email" autoComplete="email" placeholder="you@company.com" {...register('email')} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'email-error' : undefined}/>{errors.email && <p id="email-error" className="auth-error">{errors.email.message}</p>}</div>

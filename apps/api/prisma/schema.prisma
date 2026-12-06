@@ -46,6 +46,8 @@ enum KnowledgeVersionStatus {
 }
 
 enum ActivityType {
+  TICKET_UPDATED
+  TICKET_DELETED
   KNOWLEDGE_VERSION_EVENT
   TICKET_CREATED
   TICKET_ASSIGNED
@@ -197,6 +199,7 @@ model Ticket {
   status      TicketStatus   @default(OPEN)
   priority    TicketPriority @default(MEDIUM)
 
+  deletedAt       DateTime?
   firstResponseAt DateTime?
   resolvedAt      DateTime?
   closedAt        DateTime?

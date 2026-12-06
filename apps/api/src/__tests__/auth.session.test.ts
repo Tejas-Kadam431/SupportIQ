@@ -99,3 +99,4 @@ test("replacement failure propagates out of the transaction instead of returning
   } finally { errorLog.mockRestore(); }
   expect(tx.refreshSession.update).not.toHaveBeenCalled();
 });
+jest.mock("../config/env.js", () => ({ env: {} }));

@@ -51,6 +51,7 @@ export async function createInternalNote(
   const note = await prisma.$transaction(async (tx) => {
     await lockOrganization(tx, ticket.organizationId);
     assertStaffRole((await currentMembership(tx,userId,ticket.organizationId)).role);
+    await tx.ticket.findFirstOrThrow({ where: { id: ticketId, deletedAt: null } });
     const createdNote = await tx.internalNote.create({
       data: {
         ticketId,

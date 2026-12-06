@@ -1,3 +1,5 @@
+import { env } from "../../config/env.js";
+import { enrollRegisteredCustomer } from "./registration.js";
 import type { RefreshRevokeReason } from "@prisma/client";
 import { authStorageFailure, logRefreshFailure } from "./auth.security.js";
 import { prisma } from "../../config/prisma.js";
@@ -55,7 +57,7 @@ export async function registerUser(input: RegisterInput) {
 
   const passwordHash = await hashPassword(input.password);
 
-  const user = await prisma.user.create({
+  const user = await enrollRegisteredCustomer(prisma, env.SUPPORTIQ_REGISTRATION_ORG_SLUG, {
     data: {
       name: input.name,
       email: input.email.toLowerCase(),

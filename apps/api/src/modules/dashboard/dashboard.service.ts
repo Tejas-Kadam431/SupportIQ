@@ -38,13 +38,13 @@ export async function getOrganizationDashboard(userId: string, orgId: string, ra
   ] = await Promise.all([
     prisma.ticket.count({
       where: {
-        organizationId: orgId
+        organizationId: orgId, deletedAt: null
       }
     }),
 
     prisma.ticket.count({
       where: {
-        organizationId: orgId,
+        organizationId: orgId, deletedAt: null,
         assigneeId: null
       }
     }),
@@ -54,7 +54,7 @@ export async function getOrganizationDashboard(userId: string, orgId: string, ra
         status,
         count: await prisma.ticket.count({
           where: {
-            organizationId: orgId,
+            organizationId: orgId, deletedAt: null,
             status
           }
         })
@@ -66,18 +66,18 @@ export async function getOrganizationDashboard(userId: string, orgId: string, ra
         priority,
         count: await prisma.ticket.count({
           where: {
-            organizationId: orgId,
+            organizationId: orgId, deletedAt: null,
             priority
           }
         })
       }))
     ),
 
-    prisma.$queryRaw<Array<{ minutes: number | null }>>`SELECT round(avg(EXTRACT(EPOCH FROM ("firstResponseAt" - "createdAt")) / 60))::float8 AS minutes FROM "Ticket" WHERE "organizationId"=${orgId} AND "firstResponseAt" IS NOT NULL`,
+    prisma.$queryRaw<Array<{ minutes: number | null }>>`SELECT round(avg(EXTRACT(EPOCH FROM ("firstResponseAt" - "createdAt")) / 60))::float8 AS minutes FROM "Ticket" WHERE "organizationId"=${orgId} AND "deletedAt" IS NULL AND "firstResponseAt" IS NOT NULL`,
 
     prisma.ticket.findMany({
       where: {
-        organizationId: orgId
+        organizationId: orgId, deletedAt: null
       },
       include: {
         customer: {
@@ -105,7 +105,8 @@ export async function getOrganizationDashboard(userId: string, orgId: string, ra
 
     prisma.activityLog.findMany({
       where: {
-        organizationId: orgId
+        organizationId: orgId,
+        OR: [{ ticketId: null }, { ticket: { deletedAt: null } }]
       },
       include: {
         actor: {

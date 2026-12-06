@@ -2,6 +2,7 @@ import type { Response } from "express";
 import type { AuthenticatedRequest } from "../../common/middleware/auth.middleware.js";
 import { AppError } from "../../common/errors/AppError.js";
 import {
+  manageOwnOpenTicket,
   assignTicket,
   createTicket,
   getTicketDetails,
@@ -92,4 +93,12 @@ export async function assignTicketHandler(req: AuthenticatedRequest, res: Respon
       ticket
     }
   });
+}
+export async function editOwnTicketHandler(req: AuthenticatedRequest, res: Response) {
+  await manageOwnOpenTicket(getUserId(req), getParam(req, "ticketId"), req.body, req.body);
+  return res.json({ message: "Ticket updated successfully" });
+}
+export async function deleteOwnTicketHandler(req: AuthenticatedRequest, res: Response) {
+  await manageOwnOpenTicket(getUserId(req), getParam(req, "ticketId"), req.body);
+  return res.json({ message: "Ticket deleted successfully" });
 }

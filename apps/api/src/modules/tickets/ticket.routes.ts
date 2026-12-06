@@ -5,6 +5,7 @@ import { asyncHandler } from "../../common/utils/asyncHandler.js";
 import { requireOrgMember } from "../organizations/org.rbac.js";
 import { blockDemoWrites } from "../../common/middleware/demoReadOnly.middleware.js";
 import {
+  editOwnTicketHandler, deleteOwnTicketHandler,
   assignTicketHandler,
   createTicketHandler,
   getTicketDetailsHandler,
@@ -12,6 +13,7 @@ import {
   updateTicketStatusHandler
 } from "./ticket.controller.js";
 import {
+  editTicketSchema, deleteTicketSchema,
   assignTicketSchema,
   createTicketSchema,
   listTicketsSchema,
@@ -57,3 +59,5 @@ ticketRoutes.patch(
   validate(assignTicketSchema),
   asyncHandler(assignTicketHandler)
 );
+ticketRoutes.patch("/:ticketId", blockDemoWrites(), validate(editTicketSchema), asyncHandler(editOwnTicketHandler));
+ticketRoutes.delete("/:ticketId", blockDemoWrites(), validate(deleteTicketSchema), asyncHandler(deleteOwnTicketHandler));

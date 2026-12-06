@@ -115,7 +115,7 @@ export async function listTickets(userId: string, orgId: string, query: ListTick
   const skip = (page - 1) * limit;
 
   const where: Prisma.TicketWhereInput = {
-    organizationId: orgId
+    organizationId: orgId, deletedAt: null
   };
 
   if (role === "CUSTOMER") {
@@ -210,7 +210,7 @@ export async function getTicketOrThrow(userId: string, ticketId: string) {
     }
   });
 
-  if (!ticket) {
+  if (!ticket || ticket.deletedAt) {
     throw new AppError("Ticket not found", 404);
   }
 
@@ -265,8 +265,8 @@ export async function getTicketDetails(userId: string, ticketId: string) {
       }
     }
   });
-  if (!details) throw new AppError("Ticket not found", 404);
-  return { ...details, ...(membership.role === "CUSTOMER" ? { _count: { messages: details._count.messages } } : {}), canUseStaffTools: membership.role !== "CUSTOMER", canAssign: canAssignTicket(membership.role), allowedTransitions: membership.role === "CUSTOMER" ? [] : allowedTicketTransitions(details.status) };
+  if (!details || details.deletedAt) throw new AppError("Ticket not found", 404);
+  return { ...details, ...(membership.role === "CUSTOMER" ? { _count: { messages: details._count.messages } } : {}), canManageOwnTicket: details.customerId === userId && details.status === "OPEN", canUseStaffTools: membership.role !== "CUSTOMER", canAssign: canAssignTicket(membership.role), allowedTransitions: membership.role === "CUSTOMER" ? [] : allowedTicketTransitions(details.status) };
 }
 
 export async function updateTicketStatus(
@@ -292,6 +292,7 @@ export async function updateTicketStatus(
         id: ticket.id,
         organizationId: ticket.organizationId,
         status: ticket.status,
+        deletedAt: null,
         updatedAt: ticket.updatedAt
       },
       data: change
@@ -375,6 +376,7 @@ export async function assignTicket(
         id: ticket.id,
         organizationId: ticket.organizationId,
         assigneeId: ticket.assigneeId,
+        deletedAt: null,
         updatedAt: ticket.updatedAt
       },
       data: {
@@ -427,4 +429,28 @@ export async function assignTicket(
   }, { isolationLevel: "ReadCommitted" });
 
   return updatedTicket;
+}
+
+// Soft deletion preserves immutable Copilot evidence, messages and activity history.
+export async function manageOwnOpenTicket(userId: string, ticketId: string,
+  input: { updatedAt: string }, changes?: import("./ticket.schema.js").EditTicketInput) {
+  const { ticket } = await getTicketOrThrow(userId, ticketId);
+  return prisma.$transaction(async tx => {
+    await lockOrganization(tx, ticket.organizationId);
+    await currentMembership(tx, userId, ticket.organizationId);
+    const current = await tx.ticket.findUniqueOrThrow({ where: { id: ticketId } });
+    if (current.deletedAt) throw new AppError("Ticket not found", 404);
+    if (current.customerId !== userId) throw new AppError("Only the ticket creator can perform this action", 403);
+    if (current.status !== "OPEN") throw new AppError("Only open tickets can be edited or deleted", 409);
+    const result = await tx.ticket.updateMany({
+      where: { id: ticketId, customerId: userId, organizationId: ticket.organizationId,
+        status: "OPEN", deletedAt: null, updatedAt: new Date(input.updatedAt) },
+      data: changes ? { title: changes.title, description: changes.description, priority: changes.priority } : { deletedAt: new Date() }
+    });
+    if (result.count !== 1) throw new AppError("Ticket changed. Refresh and try again.", 409);
+    await tx.activityLog.create({ data: { organizationId: ticket.organizationId, ticketId, actorId: userId,
+      type: changes ? "TICKET_UPDATED" : "TICKET_DELETED",
+      message: changes ? "Customer updated open ticket" : "Customer deleted open ticket" } });
+    return { id: ticketId };
+  });
 }

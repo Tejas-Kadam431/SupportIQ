@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useListOrganizationsQuery } from "../organizations/orgApi";
 import {
   type TicketPriority,
@@ -22,6 +22,7 @@ const statuses: (TicketStatus | "")[] = [
 const priorities: (TicketPriority | "")[] = ["", "LOW", "MEDIUM", "HIGH", "URGENT"];
 
 export function TicketsPage() {
+  const location = useLocation();
   const [chosenOrgId, setSelectedOrgId] = useState("");
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
@@ -63,6 +64,7 @@ export function TicketsPage() {
 
   return (
     <main className="app-page ticket-page">
+      {location.state?.message && <p role="status">{location.state.message}</p>}
       <header className="ticket-shell-header">
         <div>
           <p className="ticket-eyebrow">Support Queue</p>
