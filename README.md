@@ -10,7 +10,7 @@ Built with **React, TypeScript, Node.js/Express, PostgreSQL/pgvector, Prisma, Re
 - **Demo credentials in seeded/read-only environments:** `demo.owner@supportiq.app` / `password123`
 - **[Five-minute product walkthrough](docs/demo.md)** · [Local development](docs/local-development.md)
 
-> **Deployment note:** These Render URLs were published for an earlier iteration of SupportIQ. Their current availability and whether they run the latest code have not been independently verified. The current engineering implementation is documented below; the screenshots are from local acceptance tests with synthetic data. The public demo account, where provisioned, is intentionally read-only.
+> **Deployment verified December 6, 2026:** The hosted API and client run the assignment implementation from 90b2048, including customer editing/deletion and CUSTOMER onboarding into the support workspace. Live dependency, permission and record-preservation checks passed. See [release verification](docs/render-demo-recovery.md). The public demo account is intentionally read-only; register a new account for customer workflows. Screenshots use synthetic local data.
 
 ### Ticket workflow and evidence-based AI suggestions
 
@@ -88,9 +88,9 @@ Use Node 22 and pnpm 10. Install with `pnpm install --frozen-lockfile`, configur
 
 [Testing](docs/testing.md) covers policy units, real PostgreSQL/pgvector, Redis/BullMQ, private S3-compatible storage, client interactions and five browser workflows. Live paid providers are excluded from deterministic CI. Client ESLint is configured and checked; API lint remains an explicit placeholder. Typecheck/build success is not an API lint pass.
 
-[Deployment readiness](docs/deployment.md) covers runtime separation, migrations, HTTPS, cookies, origins, storage and release checks. [Ingestion operations](docs/ingestion-operations.md) covers recovery. No deployment is performed automatically.
+[Deployment readiness](docs/deployment.md) covers runtime separation, migrations, HTTPS, cookies, origins, storage and release checks. [Ingestion operations](docs/ingestion-operations.md) covers recovery. The hosted API uses manual releases; the client follows main.
 
-Follow the [five-minute demo](docs/demo.md). The read-only demo identity is intentionally public in seeded environments; mutable staff fixtures belong only in disposable local demonstrations. The historical Render links appear above, but a fresh deployment and smoke test are required to confirm the current version works in production.
+Follow the [five-minute demo](docs/demo.md). The read-only demo identity is intentionally public in seeded environments; mutable staff fixtures belong only in disposable local demonstrations. The Render deployment and customer workflow were verified on December 6, 2026; free services can still sleep or pause after inactivity.
 
 ## Engineering and learning
 
@@ -110,4 +110,4 @@ For the support-ticket assignment, follow the existing local setup and guarded d
 
 Seeded administrator for disposable reviewer environments: `priya.admin@supportiq.app` / `password123`. The public `demo.owner@supportiq.app` account stays read-only. Register a new account to demonstrate customer creation, editing and deletion. CUSTOMER dashboard entry opens the personal ticket list; staff retain organization analytics. Customers can edit title, description and priority or confirm deletion only on their own OPEN tickets. Requests carry the last observed update timestamp; a concurrent change requires refresh. Deleted tickets disappear from active lists/details and realtime access. Deletion retains audit, messages and historical AI records rather than erasing evidence; there is no restore UI. Staff status and assignment workflows remain unchanged.
 
-Assignment screenshots: [customer ticket workflow](docs/screenshots/assignment-customer-desktop.png), [mobile editing](docs/screenshots/assignment-customer-mobile.png), [staff dashboard](docs/screenshots/dashboard.png). The customer screenshots were captured from the new real-browser acceptance test with synthetic local data. The new assignment changes require migration and deployment before appearing on the hosted demo. Free hosting can sleep/pause; optional AI/storage dependencies are documented in the deployment guide.
+Assignment screenshots: [customer ticket workflow](docs/screenshots/assignment-customer-desktop.png), [mobile editing](docs/screenshots/assignment-customer-mobile.png), [staff dashboard](docs/screenshots/dashboard.png). The customer screenshots were captured from the new real-browser acceptance test with synthetic local data. The hosted demo has the additive migration and CUSTOMER onboarding setting applied. New installations still need migration deploy and the documented workspace setup. Free hosting can sleep/pause; optional AI/storage dependencies are documented in the deployment guide.
