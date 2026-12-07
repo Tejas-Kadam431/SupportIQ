@@ -22,9 +22,9 @@ Built with **React, TypeScript, Node.js/Express, PostgreSQL/pgvector, Prisma, Re
 
 ### Staff ticket queue, search and filters
 
-![Live staff ticket queue with search, status and priority filters](docs/screenshots/assignment-staff-queue.png)
+![Live staff ticket queue with varied demo requests and search, status and priority filters](docs/screenshots/assignment-staff-queue.jpg)
 
-The customer screenshots use synthetic local browser-test data. The staff queue screenshot shows the live read-only demo in the OWNER role.
+The customer screenshots use synthetic local browser-test data. The staff queue screenshot shows the live read-only demo in the OWNER role, with 33 tickets and the new varied sample requests.
 
 <details>
 <summary>Additional AI and knowledge-management screenshots</summary>
@@ -127,7 +127,7 @@ To configure a shared support workspace, follow the local setup and guarded disp
 
 Seeded administrator for disposable reviewer environments: `priya.admin@supportiq.app` / `password123`. The public `demo.owner@supportiq.app` account stays read-only. Register a new account to demonstrate customer creation, editing and deletion. CUSTOMER dashboard entry opens the personal ticket list; staff retain organization analytics. Customers can edit title, description and priority or confirm deletion only on their own OPEN tickets. Requests carry the last observed update timestamp; a concurrent change requires refresh. Deleted tickets disappear from active lists/details and realtime access. Deletion retains audit, messages and historical AI records rather than erasing evidence; there is no restore UI. Staff status and assignment workflows remain unchanged.
 
-Workflow screenshots: [customer ticket workflow](docs/screenshots/assignment-customer-desktop.png), [mobile editing](docs/screenshots/assignment-customer-mobile.png), [staff ticket queue](docs/screenshots/assignment-staff-queue.png). The customer screenshots were captured from the new real-browser acceptance test with synthetic local data; the staff queue screenshot was captured from the live read-only OWNER demo. The hosted demo has the additive migration and CUSTOMER onboarding setting applied. New installations still need migration deploy and the documented workspace setup. Free hosting can sleep/pause; optional AI/storage dependencies are documented in the deployment guide.
+Workflow screenshots: [customer ticket workflow](docs/screenshots/assignment-customer-desktop.png), [mobile editing](docs/screenshots/assignment-customer-mobile.png), [staff ticket queue](docs/screenshots/assignment-staff-queue.jpg). The customer screenshots were captured from the new real-browser acceptance test with synthetic local data; the staff queue screenshot was captured from the live read-only OWNER demo. The hosted demo has the additive migration and CUSTOMER onboarding setting applied. New installations still need migration deploy and the documented workspace setup. Free hosting can sleep/pause; optional AI/storage dependencies are documented in the deployment guide.
 
 ## AI assistance
 
