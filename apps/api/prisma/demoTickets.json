@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Team invitation link expires before a colleague can join",
+    "description": "I invited a colleague to our workspace, but their invitation page says the link has expired. Could you help us send a fresh invitation without creating a second account?",
+    "priority": "MEDIUM"
+  },
+  {
+    "title": "Invoice shows the previous company billing address",
+    "description": "We updated our company address before renewal, but the new invoice still contains the old address. Our finance team needs a corrected invoice for this billing period.",
+    "priority": "LOW"
+  },
+  {
+    "title": "CSV export stops before all support records are downloaded",
+    "description": "Exporting this month's support records produces a CSV with only the first 100 rows, although the workspace shows more results. We need help downloading the complete filtered report.",
+    "priority": "HIGH"
+  },
+  {
+    "title": "Webhook deliveries fail after rotating our signing secret",
+    "description": "Our endpoint started rejecting webhook signatures after we rotated the signing secret. Please help us check the verification steps and whether failed deliveries can be retried safely.",
+    "priority": "HIGH"
+  },
+  {
+    "title": "Mobile notifications arrive after the conversation is already read",
+    "description": "I read new replies in the browser, but my phone sends notifications for those same replies several minutes later. Could you help us understand the notification and unread settings?",
+    "priority": "LOW"
+  },
+  {
+    "title": "API key receives permission denied for a new workspace",
+    "description": "Our integration works in the original workspace, but requests for the new workspace return permission denied. We need guidance on the API key's workspace permissions and required access.",
+    "priority": "HIGH"
+  },
+  {
+    "title": "Account time zone changes the dates in our weekly report",
+    "description": "The weekly report groups late-evening requests under the following day. We would like to confirm which time zone the report uses and how to match our team's local reporting period.",
+    "priority": "MEDIUM"
+  },
+  {
+    "title": "Receipt is missing after upgrading the team plan",
+    "description": "The team plan upgrade completed successfully and the new features are available, but the payment receipt has not arrived. Please help us locate the receipt in the billing portal.",
+    "priority": "MEDIUM"
+  },
+  {
+    "title": "Recovery codes are unavailable after replacing a phone",
+    "description": "I replaced my phone and can no longer open the authenticator app for my account. I am still signed in on one browser and need the approved steps for restoring two-factor access safely.",
+    "priority": "URGENT"
+  },
+  {
+    "title": "Uploaded knowledge document remains in the processing queue",
+    "description": "A small PDF has shown a processing status for several minutes. We would like help checking the upload's status and understanding whether a retry is safe before publishing the document.",
+    "priority": "MEDIUM"
+  },
+  {
+    "title": "Search does not find a ticket using its full subject",
+    "description": "A ticket appears in our queue, but searching for its full subject returns no results. We have checked the selected organization and would like help checking the active status and priority filters.",
+    "priority": "MEDIUM"
+  },
+  {
+    "title": "Billing portal still shows a cancelled seat on the next renewal",
+    "description": "We removed an unused team seat yesterday, but the next renewal preview still includes it. Please help us confirm when seat changes take effect and whether the upcoming amount will update.",
+    "priority": "HIGH"
+  }
+]

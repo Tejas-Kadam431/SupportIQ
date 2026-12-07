@@ -14,6 +14,12 @@ Use synthetic seed data. The intentionally public read-only owner is demo.owner@
 
 ## Safe reset
 
+The seed includes five worked support tickets, sixteen deliberately similar AI
+reliability cases, and twelve varied ordinary sample requests. The latter are
+created last so the newest-first queue opens with different customer problems.
+The repeated subscription-policy tickets are retained as illustrative evaluation
+history; they are not duplicate submissions. All of these records are synthetic.
+
 Follow local-development.md to create/migrate supportiq_demo. Set NODE_ENV=development and SUPPORTIQ_DEMO_RESET=ERASE_LOCAL_DEMO only for `pnpm --dir apps/api db:seed`, then unset the reset variable. The guard checks environment and local database target before deletion. Never expose reset through HTTP or seed mutable public credentials into real customer data.
 
 Playwright independently resets supportiq_e2e and uses a disposable staff account. Provider-free fallback keeps CI repeatable; live-provider outputs may differ.

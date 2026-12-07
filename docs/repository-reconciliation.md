@@ -878,3 +878,28 @@ Release: apply the additive migration before starting updated API instances, con
 ### Assignment release verification — December 6, 2026
 
 Owner-authorized release 90b2048 is deployed: API dep-dcahs55g1s2s73b65cd0 and client dep-dcahpertqb8s7382urb0. The additive migration applied successfully before the new API process started. The saved start command supplies SUPPORTIQ_REGISTRATION_ORG_SLUG=acmecloud-support alongside the retained worker/embedding settings. No reseed/reset, credential change or paid resource was introduced. All pre-release scoped fingerprints matched afterward: 21 original tickets, five document publication identities and five existing memberships. Two synthetic CUSTOMER accounts were added for verification, and only their two new tickets were soft-deleted. Live onboarding, ownership/status/stale-edit denial, staff lifecycle, demo guards and readiness passed; sessions logged out. See render-demo-recovery.md for preservation scope and release identifiers. CI passed API/client/service-backed checks but its old CUSTOMER login browser assertion expected /dashboard; it is corrected to assert /tickets while staff assertions and denial coverage remain unchanged.
+
+## Demo ticket variety — December 7, 2026
+
+The hosted queue's first page contained ten identical monthly-cancellation titles.
+These belong to the retained sixteen-case illustrative reliability cohort, not
+duplicate HTTP submissions. Added twelve distinct synthetic support requests
+through the existing customer ticket APIs, alternating the two original seeded
+customers. No reset, migration, existing-ticket edit, AI call, or runtime code
+deployment was required. The active queue now has 33 tickets, with ten distinct
+sample titles on its newest-first page.
+
+Before/after fingerprints of all 21 previously visible ticket list records match.
+Customer list checks still return only that customer's tickets and omit internal
+note counts. All three maintenance sessions logged out successfully. The
+preservation check covers those ticket records, not independent hashes of every
+historical AI table; no history mutation endpoint was called. Local verification
+artifacts are retained outside Git in supportiq-demo-variety-20261207.
+Repeating the additive maintenance preflight finds zero missing samples and
+preserves all 33 current ticket fingerprints.
+
+The guarded disposable seed now creates the same twelve ordinary requests after
+the reliability fixtures; hosted deployments must still never rerun the seed.
+API compilation and validation of all twelve JSON fixtures against the real
+ticket-creation schema pass. No API/client permission or lifecycle behavior
+changed.

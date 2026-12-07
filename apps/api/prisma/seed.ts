@@ -1,5 +1,6 @@
 import { assertDemoResetAllowed, assertEmptyDemoProvisionAllowed } from "./seedGuard.js";
 import { seedReliabilityLab } from "./seedReliability.js";
+import demoTickets from "./demoTickets.json" with { type: "json" };
 import { createSeedKnowledge } from "./seedKnowledge.js";
 import {
   ActivityType,
@@ -508,6 +509,19 @@ async function main() {
   });
 
   await seedReliabilityLab(prisma, organization.id, owner.id, customerA.id);
+  // Ordinary sample requests follow the replay fixtures so the default newest-first
+  // queue opens with varied problems. Keep illustrative AI histories unchanged.
+  for (const [index, sample] of demoTickets.entries()) {
+    await prisma.ticket.create({
+      data: {
+        organizationId: organization.id,
+        customerId: index % 2 === 0 ? customerA.id : customerB.id,
+        title: sample.title,
+        description: sample.description,
+        priority: TicketPriority[sample.priority as keyof typeof TicketPriority]
+      }
+    });
+  }
   console.log("Demo seed completed successfully");
   console.log("Demo login: demo.owner@supportiq.app / password123");
   console.log(`Organization: ${organization.name}`);
