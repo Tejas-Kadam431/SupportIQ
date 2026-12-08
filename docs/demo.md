@@ -1,6 +1,12 @@
 # A five-minute demonstration
 
-Use synthetic seed data. The intentionally public read-only owner is demo.owner@supportiq.app / password123. Inspect completed state with this account. Interactive sending/uploading belongs only in disposable local fixtures or Playwright; never weaken demo guards.
+Use synthetic seed data. The intentionally public read-only owner is demo.owner@supportiq.app / password123. Inspect completed state with this account. Mutable staff workflows and uploads belong only in disposable local fixtures or Playwright; never weaken demo guards.
+
+For hosted customer testing, use the public CUSTOMER reviewer login in the
+[README access table](../README.md#demo-and-screenshots), or register a separate
+account. Create a ticket and open **Manage your open ticket** to edit or delete
+it while it is OPEN. The shared reviewer account is for synthetic data only;
+staff changes and uploads remain outside its permissions.
 
 | Time | Screen and story |
 |---|---|

@@ -903,3 +903,20 @@ the reliability fixtures; hosted deployments must still never rerun the seed.
 API compilation and validation of all twelve JSON fixtures against the real
 ticket-creation schema pass. No API/client permission or lifecycle behavior
 changed.
+
+## Hosted interactive reviewer access — December 8, 2026
+
+Provisioned reviewer.customer@example.com through normal registration as a
+CUSTOMER in the configured support workspace. This is an intentionally public,
+shared synthetic test login, documented at the top of README alongside the
+read-only OWNER account. No staff access, demo-guard exception, migration,
+reseed, credential rotation or runtime change was introduced. Local demo seed
+credentials and hosted reviewer provisioning are explicitly distinguished.
+
+Live verification created, edited and soft-deleted only one new synthetic
+ticket. Other-customer access, internal notes, staff dashboard and status
+changes were denied; the OWNER demo still rejects writes. All 33 pre-existing
+visible ticket list fingerprints matched afterward. Verification sessions
+logged out. Evidence is retained outside Git in
+supportiq-reviewer-access-20261208. README gives exact button names, the own-OPEN
+restriction, shared-account visibility and the option to register separately.

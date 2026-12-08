@@ -7,10 +7,26 @@ Built with **React, TypeScript, Node.js/Express, PostgreSQL/pgvector, Prisma, Re
 ## Demo and screenshots
 
 - **[Hosted demo on Render](https://supportiq-client.onrender.com/)** · [API health endpoint](https://supportiq-ns1i.onrender.com/health)
-- **Demo credentials in seeded/read-only environments:** `demo.owner@supportiq.app` / `password123`
 - **[Five-minute product walkthrough](docs/demo.md)** · [Local development](docs/local-development.md)
 
-> **Deployment verified December 6, 2026:** The hosted API and client run the ticket-management implementation from 90b2048, including customer editing/deletion and CUSTOMER onboarding into the support workspace. Live dependency, permission and record-preservation checks passed. See [release verification](docs/render-demo-recovery.md). The public demo account is intentionally read-only; register a new account for customer workflows. Screenshots use synthetic local data.
+**Choose the account for the workflow you want to review:**
+
+| Hosted account | Email | Password | What you can try |
+|---|---|---|---|
+| Read-only OWNER demo | `demo.owner@supportiq.app` | `password123` | Browse the staff dashboard, ticket queue, knowledge base and AI examples. Writes are disabled. |
+| Interactive CUSTOMER reviewer | `reviewer.customer@example.com` | `SupportIQReview2026!` | Create tickets, send replies on your tickets, and edit or delete your own OPEN tickets. |
+
+To try editing or deletion, log in with the CUSTOMER reviewer account, select
+**Create Ticket**, submit a request, then open it and find **Manage your open
+ticket → Edit ticket / Delete ticket**. Staff assignment and status changes are
+staff-only actions.
+
+The CUSTOMER login is a public, shared test account: use synthetic data only;
+other visitors using it can see and change its tickets. For a separate customer
+login, [create your own account](https://supportiq-client.onrender.com/register).
+The hosted reviewer account is provisioned separately from local seed data.
+
+> **Deployment verified December 6, 2026; reviewer access verified December 8, 2026:** The hosted API and client run the ticket-management implementation from 90b2048, including customer editing/deletion and CUSTOMER onboarding into the support workspace. The interactive CUSTOMER login was checked for ticket creation, editing, deletion and access restrictions. See [release verification](docs/render-demo-recovery.md). The OWNER demo remains read-only.
 
 ### Customer ticket details and ownership controls
 
@@ -125,7 +141,7 @@ Multiple API instances require a shared Socket.IO adapter. Uploads have validati
 
 To configure a shared support workspace, follow the local setup and guarded disposable seed, apply migrations with `pnpm --dir apps/api exec prisma migrate deploy`, and set `SUPPORTIQ_REGISTRATION_ORG_SLUG=acmecloud-support` in the API environment before starting it. Newly registered users automatically join that existing workspace as CUSTOMER; no client-supplied role is accepted. A missing configured workspace refuses registration without leaving a partially enrolled user. Leave the variable unset to preserve the original SaaS signup behavior. Existing users and memberships are not changed.
 
-Seeded administrator for disposable reviewer environments: `priya.admin@supportiq.app` / `password123`. The public `demo.owner@supportiq.app` account stays read-only. Register a new account to demonstrate customer creation, editing and deletion. CUSTOMER dashboard entry opens the personal ticket list; staff retain organization analytics. Customers can edit title, description and priority or confirm deletion only on their own OPEN tickets. Requests carry the last observed update timestamp; a concurrent change requires refresh. Deleted tickets disappear from active lists/details and realtime access. Deletion retains audit, messages and historical AI records rather than erasing evidence; there is no restore UI. Staff status and assignment workflows remain unchanged.
+Seeded administrator for disposable reviewer environments: `priya.admin@supportiq.app` / `password123`. The public `demo.owner@supportiq.app` account stays read-only. For the hosted customer workflow, use the interactive CUSTOMER credentials at the top of this README or register a separate account. CUSTOMER dashboard entry opens the personal ticket list; staff retain organization analytics. Customers can edit title, description and priority or confirm deletion only on their own OPEN tickets. Requests carry the last observed update timestamp; a concurrent change requires refresh. Deleted tickets disappear from active lists/details and realtime access. Deletion retains audit, messages and historical AI records rather than erasing evidence; there is no restore UI. Staff status and assignment workflows remain unchanged.
 
 Workflow screenshots: [customer ticket workflow](docs/screenshots/assignment-customer-desktop.png), [mobile editing](docs/screenshots/assignment-customer-mobile.png), [staff ticket queue](docs/screenshots/assignment-staff-queue.jpg). The customer screenshots were captured from the new real-browser acceptance test with synthetic local data; the staff queue screenshot was captured from the live read-only OWNER demo. The hosted demo has the additive migration and CUSTOMER onboarding setting applied. New installations still need migration deploy and the documented workspace setup. Free hosting can sleep/pause; optional AI/storage dependencies are documented in the deployment guide.
 
